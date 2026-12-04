@@ -22,7 +22,7 @@ npm run smoke    # pack → install into an empty project → ESM, CJS, SSR, Typ
 | Documented quickstart and main workflow work from a clean install | `scripts/smoke-test.mjs` runs `examples/validate-booking.mjs` (the README worked example) against the packed tarball and compares its output line by line; it also server-renders `<StayPicker>` from CommonJS and type-checks the README's TSX usage under `strict`. |
 | Keyboard movement and one-month mobile layout | Keyboard tests in `test/StayPicker.test.tsx`; mobile layout in the [demo](https://afshinhaghighat.github.io/stay-picker/) at < 640 px and the "Single month" Storybook story. |
 
-CI runs all of the above on Node 20, 22 and 24 for every push and pull request.
+CI runs all of the above on Node 22 and 24 for every push and pull request.
 
 ## Known limitations
 

@@ -1,0 +1,297 @@
+/*
+ * stay-picker default theme.
+ * Every color and size is a public CSS custom property (--sp-*). Set them on
+ * .sp-root or any ancestor to match your brand; the --_* properties are
+ * internal and resolve to your value or the default.
+ */
+.sp-root {
+  --_font: var(--sp-font, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
+  --_bg: var(--sp-bg, #ffffff);
+  --_fg: var(--sp-fg, #1c1f24);
+  --_muted: var(--sp-muted, #6b7280);
+  --_border: var(--sp-border, #e5e7eb);
+  --_accent: var(--sp-accent, #0f766e);
+  --_accent-fg: var(--sp-accent-fg, #ffffff);
+  --_range: var(--sp-range, #ccfbf1);
+  --_range-fg: var(--sp-range-fg, #134e4a);
+  --_unavailable: var(--sp-unavailable, #9ca3af);
+  --_error: var(--sp-error, #b42318);
+  --_error-bg: var(--sp-error-bg, #fef3f2);
+  --_success: var(--sp-success, #067647);
+  --_focus: var(--sp-focus, #2563eb);
+  --_radius: var(--sp-radius, 999px);
+  --_cell: var(--sp-cell, 42px);
+  --_gap: var(--sp-gap, 32px);
+
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 16px;
+  font-family: var(--_font);
+  color: var(--_fg);
+  background: var(--_bg);
+  border: 1px solid var(--_border);
+  border-radius: 16px;
+}
+.sp-root *,
+.sp-root *::before,
+.sp-root *::after {
+  box-sizing: inherit;
+}
+
+.sp-nav {
+  position: absolute;
+  inset: 14px 14px auto 14px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.sp-nav-btn {
+  pointer-events: auto;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--_border);
+  border-radius: 50%;
+  background: var(--_bg);
+  color: var(--_fg);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.sp-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.sp-nav-btn:focus-visible,
+.sp-day:focus-visible,
+.sp-clear:focus-visible {
+  outline: 2px solid var(--_focus);
+  outline-offset: 2px;
+}
+
+.sp-months {
+  display: flex;
+  justify-content: center;
+  gap: var(--_gap);
+}
+.sp-month-title {
+  margin: 4px 0 12px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+}
+.sp-grid {
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.sp-grid th {
+  width: var(--_cell);
+  padding-bottom: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--_muted);
+}
+.sp-grid td {
+  padding: 1px 0;
+  text-align: center;
+}
+
+.sp-day {
+  position: relative;
+  width: var(--_cell);
+  height: var(--_cell);
+  padding: 0;
+  border: 0;
+  border-radius: var(--_radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.sp-day.is-available:hover {
+  box-shadow: inset 0 0 0 1px var(--_fg);
+}
+.sp-day.is-unavailable {
+  color: var(--_unavailable);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  cursor: help;
+}
+.sp-day.is-unavailable.is-departure {
+  text-decoration: none;
+  opacity: 0.55;
+}
+.sp-day.is-booked:not(.is-checkout):not(.is-checkin) {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 5px,
+    color-mix(in srgb, var(--_unavailable) 22%, transparent) 5px 6px
+  );
+}
+.sp-day.is-past {
+  text-decoration: none;
+  opacity: 0.6;
+}
+.sp-day.is-today .sp-day-num {
+  font-weight: 700;
+}
+.sp-day.is-today::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.sp-day.in-range,
+.sp-day.in-preview {
+  border-radius: 0;
+  background: var(--_range);
+  color: var(--_range-fg);
+  text-decoration: none;
+}
+.sp-day.is-preview-invalid {
+  background: var(--_error-bg);
+  color: var(--_error);
+}
+.sp-day.is-checkin,
+.sp-day.is-checkout {
+  background: var(--_accent);
+  color: var(--_accent-fg);
+  text-decoration: none;
+  font-weight: 600;
+}
+.sp-day.is-checkin {
+  border-radius: var(--_radius) 0 0 var(--_radius);
+}
+.sp-day.is-checkout {
+  border-radius: 0 var(--_radius) var(--_radius) 0;
+}
+.sp-day.is-checkin.is-solo {
+  border-radius: var(--_radius);
+}
+.sp-day.is-rejected {
+  box-shadow: inset 0 0 0 2px var(--_error);
+  animation: sp-shake 0.3s;
+}
+@keyframes sp-shake {
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-day.is-rejected { animation: none; }
+}
+
+.sp-footer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 16px;
+  align-items: center;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--_border);
+  font-size: 14px;
+}
+.sp-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: baseline;
+  min-height: 1.4em;
+}
+.sp-status-error {
+  color: var(--_error);
+}
+.sp-status-success {
+  color: var(--_success);
+}
+.sp-status-code {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--_error-bg);
+  font: 600 11px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.sp-hint {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  color: var(--_muted);
+  font-size: 13px;
+}
+.sp-summary {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  grid-column: 2;
+  grid-row: 1;
+}
+.sp-nights {
+  font-weight: 600;
+}
+.sp-clear {
+  border: 0;
+  background: none;
+  color: var(--_fg);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* One month on narrow screens (set by the component below `mobileBreakpoint`). */
+.sp-root.sp-narrow {
+  display: block;
+  --_cell: var(--sp-cell, calc((100vw - 64px) / 7));
+}
+.sp-root.sp-narrow .sp-grid {
+  width: 100%;
+}
+.sp-root.sp-narrow .sp-day {
+  width: 100%;
+  max-width: 52px;
+}
+.sp-root.sp-narrow .sp-footer {
+  grid-template-columns: 1fr;
+}
+.sp-root.sp-narrow .sp-summary {
+  grid-column: 1;
+  grid-row: auto;
+}
+
+@media (prefers-color-scheme: dark) {
+  .sp-root:not(.sp-light) {
+    --_bg: var(--sp-bg, #111418);
+    --_fg: var(--sp-fg, #e7e9ec);
+    --_muted: var(--sp-muted, #9aa3ae);
+    --_border: var(--sp-border, #2a3038);
+    --_accent: var(--sp-accent, #2dd4bf);
+    --_accent-fg: var(--sp-accent-fg, #042f2e);
+    --_range: var(--sp-range, #134e4a);
+    --_range-fg: var(--sp-range-fg, #ccfbf1);
+    --_unavailable: var(--sp-unavailable, #5b6470);
+    --_error: var(--sp-error, #fda29b);
+    --_error-bg: var(--sp-error-bg, #3b1412);
+    --_success: var(--sp-success, #75e0a7);
+    --_focus: var(--sp-focus, #60a5fa);
+  }
+}
+.sp-root.sp-dark {
+  --_bg: var(--sp-bg, #111418);
+  --_fg: var(--sp-fg, #e7e9ec);
+  --_muted: var(--sp-muted, #9aa3ae);
+  --_border: var(--sp-border, #2a3038);
+  --_accent: var(--sp-accent, #2dd4bf);
+  --_accent-fg: var(--sp-accent-fg, #042f2e);
+  --_range: var(--sp-range, #134e4a);
+  --_range-fg: var(--sp-range-fg, #ccfbf1);
+  --_unavailable: var(--sp-unavailable, #5b6470);
+  --_error: var(--sp-error, #fda29b);
+  --_error-bg: var(--sp-error-bg, #3b1412);
+  --_success: var(--sp-success, #75e0a7);
+  --_focus: var(--sp-focus, #60a5fa);
+}

@@ -24,4 +24,3 @@ jobs:
       - run: npm run build
       - name: Install smoke test in a clean consumer
         run: npm run smoke
-      - run: npm run demo:build

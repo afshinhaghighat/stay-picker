@@ -1,0 +1,109 @@
+{
+  "name": "stay-picker",
+  "version": "0.1.0",
+  "description": "Accessible React booking calendar that explains why a date or stay is unavailable. Timezone-safe stay rules engine built on Temporal.",
+  "keywords": [
+    "react",
+    "date-range-picker",
+    "booking",
+    "calendar",
+    "reservation",
+    "vacation-rental",
+    "hotel",
+    "temporal",
+    "minimum-stay",
+    "accessibility"
+  ],
+  "homepage": "https://afshinhaghighat.github.io/stay-picker/",
+  "bugs": {
+    "url": "https://github.com/afshinhaghighat/stay-picker/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/afshinhaghighat/stay-picker.git"
+  },
+  "license": "MIT",
+  "author": "Afshin Haghighatnia (https://afshin.dev)",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./core": {
+      "import": {
+        "types": "./dist/core.d.ts",
+        "default": "./dist/core.js"
+      },
+      "require": {
+        "types": "./dist/core.d.cts",
+        "default": "./dist/core.cjs"
+      }
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup && cp src/react/styles.css dist/styles.css",
+    "dev": "vite --config demo/vite.config.ts",
+    "demo:build": "vite build --config demo/vite.config.ts",
+    "demo:preview": "vite preview --config demo/vite.config.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "storybook": "storybook dev -p 6006",
+    "storybook:build": "storybook build -o demo-dist/storybook",
+    "smoke": "node scripts/smoke-test.mjs",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "dependencies": {
+    "temporal-polyfill": "^1.0.9"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "^10.6.10",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "storybook": "^10.6.10",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

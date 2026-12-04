@@ -1,0 +1,42 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "types": [
+      "node",
+      "vitest/globals",
+      "@testing-library/jest-dom"
+    ],
+    "paths": {
+      "stay-picker": [
+        "./src/index.ts"
+      ],
+      "stay-picker/core": [
+        "./src/core/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "src",
+    "test",
+    "demo/src",
+    "stories",
+    "demo/vite.config.ts",
+    "vitest.config.ts",
+    "tsup.config.ts"
+  ]
+}

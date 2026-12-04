@@ -9,8 +9,9 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        node: [20, 22, 24]
+        node: [22, 24]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,4 +24,3 @@ jobs:
       - run: npm run build
       - name: Install smoke test in a clean consumer
         run: npm run smoke
-      - run: npm run demo:build

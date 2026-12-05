@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Demo: refreshed color palette (lagoon teal and sun yellow) and typography (Poppins headings).
+
 ## [0.1.0] - 2026-12-04
 
 ### Added

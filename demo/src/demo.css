@@ -16,6 +16,8 @@
   --sun-ink: #1f2a1e;
   --reason-bg: #fef3c7;
   --reason-ink: #134e4a;
+  --glow: color-mix(in srgb, var(--sun) 16%, transparent);
+  --highlight: color-mix(in srgb, var(--sun) 55%, transparent);
   --alert: #be123c;
   --alert-soft: #ffe4e6;
   --code-bg: #e6f4f1;
@@ -39,8 +41,10 @@
   --sun: #fcd34d;
   --sun-soft: #33300f;
   --sun-ink: #1a1a0a;
-  --reason-bg: rgba(252, 211, 77, 0.14);
-  --reason-ink: #fde68a;
+  --reason-bg: #fde68a;
+  --reason-ink: #134e4a;
+  --glow: color-mix(in srgb, var(--lagoon) 10%, transparent);
+  --highlight: #134e4a;
   --alert: #fb7185;
   --alert-soft: #3a1220;
   --code-bg: #041110;
@@ -237,7 +241,7 @@ button {
   position: relative;
   padding: 72px 0 84px;
   background:
-    radial-gradient(900px 400px at 85% 10%, color-mix(in srgb, var(--sun) 22%, transparent), transparent 70%),
+    radial-gradient(900px 400px at 85% 10%, var(--glow), transparent 70%),
     radial-gradient(640px 320px at 0% 45%, color-mix(in srgb, var(--lagoon) 12%, transparent), transparent 70%);
 }
 .hero-in {
@@ -263,7 +267,7 @@ button {
   font-style: normal;
   font-weight: 700;
   color: var(--lagoon);
-  background: linear-gradient(transparent 68%, color-mix(in srgb, var(--sun) 55%, transparent) 68%, color-mix(in srgb, var(--sun) 55%, transparent) 92%, transparent 92%);
+  background: linear-gradient(transparent 68%, var(--highlight) 68%, var(--highlight) 92%, transparent 92%);
 }
 .lede {
   max-width: 560px;
@@ -744,7 +748,8 @@ button {
   cursor: pointer;
 }
 .reserve:disabled {
-  opacity: 0.45;
+  background: var(--surface-2);
+  color: var(--muted);
   cursor: not-allowed;
 }
 .reserved {

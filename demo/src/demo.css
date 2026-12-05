@@ -20,7 +20,7 @@
   --alert-soft: #ffe4e6;
   --code-bg: #e6f4f1;
   --shadow: 0 1px 0 rgba(15, 42, 42, 0.04), 0 12px 32px -18px rgba(15, 60, 56, 0.3);
-  --display: 'Playfair Display', Georgia, serif;
+  --display: 'Poppins', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color-scheme: light;

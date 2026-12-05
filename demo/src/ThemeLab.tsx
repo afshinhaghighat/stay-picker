@@ -3,9 +3,9 @@ import { StayPicker, todayIn, type IsoWeekday, type Reason, type ReasonCode, typ
 
 const THEMES = {
   Lagoon: { '--sp-accent': '#0f766e', '--sp-range': '#ccfbf1', '--sp-range-fg': '#134e4a', '--sp-bg': '#ffffff', '--sp-fg': '#1c1f24', '--sp-border': '#e5e7eb' },
-  Terracotta: { '--sp-accent': '#c8553d', '--sp-range': '#fbe3d9', '--sp-range-fg': '#7a2e1d', '--sp-bg': '#fffaf3', '--sp-fg': '#2b211c', '--sp-border': '#eadbc8' },
+  Sunlit: { '--sp-accent': '#fbbf24', '--sp-accent-fg': '#1f2a1e', '--sp-range': '#fef3c7', '--sp-range-fg': '#134e4a', '--sp-bg': '#ffffff', '--sp-fg': '#0f2a2a', '--sp-border': '#e2e8f0' },
   Riviera: { '--sp-accent': '#1d4ed8', '--sp-range': '#dbeafe', '--sp-range-fg': '#1e3a8a', '--sp-bg': '#ffffff', '--sp-fg': '#0f172a', '--sp-border': '#e2e8f0' },
-  Midnight: { '--sp-accent': '#f5c26b', '--sp-accent-fg': '#1b1406', '--sp-range': '#3a3220', '--sp-range-fg': '#fde9b8', '--sp-bg': '#14161c', '--sp-fg': '#ecebe6', '--sp-border': '#2a2d36', '--sp-muted': '#9a9ca6', '--sp-unavailable': '#5f626c', '--sp-error': '#ff9f8f', '--sp-error-bg': '#3a1712' },
+  Midnight: { '--sp-accent': '#fcd34d', '--sp-accent-fg': '#14161c', '--sp-range': '#1f2a44', '--sp-range-fg': '#fde68a', '--sp-bg': '#14161c', '--sp-fg': '#e5e7eb', '--sp-border': '#2a2d36', '--sp-muted': '#9a9ca6', '--sp-unavailable': '#5f626c', '--sp-error': '#fda4af', '--sp-error-bg': '#3b0d1c' },
 } as const;
 type ThemeName = keyof typeof THEMES;
 
@@ -46,7 +46,7 @@ const REASONS: Record<Exclude<Lang, 'en-US'>, Partial<Record<ReasonCode, (r: Rea
 };
 
 export function ThemeLab() {
-  const [theme, setTheme] = useState<ThemeName>('Terracotta');
+  const [theme, setTheme] = useState<ThemeName>('Sunlit');
   const [radius, setRadius] = useState(999);
   const [lang, setLang] = useState<Lang>('en-US');
   const [weekStart, setWeekStart] = useState<IsoWeekday>(1);

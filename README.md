@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/afshinhaghighat/stay-picker/actions/workflows/ci.yml/badge.svg)](https://github.com/afshinhaghighat/stay-picker/actions/workflows/ci.yml)
 [![license](https://img.shields.io/github/license/afshinhaghighat/stay-picker)](./LICENSE)
-[![demo](https://img.shields.io/badge/demo-live-c8553d)](https://afshinhaghighat.github.io/stay-picker/)
+[![demo](https://img.shields.io/badge/demo-live-0f766e)](https://afshinhaghighat.github.io/stay-picker/)
 
 **A React booking calendar that tells guests _why_ a date or stay is unavailable.**
 

@@ -9,6 +9,8 @@ All notable changes to this project are documented here. The format follows
 ### Changed
 
 - Demo: refreshed color palette (lagoon teal and sun yellow) and typography (Poppins headings).
+- Month navigation buttons now draw Lucide chevrons (inline SVG, no new dependency) instead of text glyphs.
+- Demo: icons now come from Lucide.
 
 ## [0.1.0] - 2026-12-04
 

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { REASON_PRIORITY, StayPicker, checkArrival, checkStay, type ReasonCode } from 'stay-picker';
+import { Play } from 'lucide-react';
 import { REASON_INFO, SCENARIOS } from './data';
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -77,7 +78,13 @@ export function ReasonLab({ theme }: { theme: 'light' | 'dark' }) {
                   initialMonth="2026-03"
                 />
                 <button type="button" className="play" onClick={play} disabled={playing}>
-                  {playing ? 'Playing…' : '▶ Play it for me'}
+                  {playing ? (
+                    'Playing…'
+                  ) : (
+                    <>
+                      <Play size={15} fill="currentColor" aria-hidden="true" /> Play it for me
+                    </>
+                  )}
                 </button>
               </>
             ) : (

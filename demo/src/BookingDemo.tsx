@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { CircleCheck } from 'lucide-react';
 import {
   StayPicker,
   checkStay,
@@ -225,7 +226,11 @@ export function BookingDemo({ theme }: { theme: 'light' | 'dark' }) {
           <button type="button" className="reserve" disabled={!stay} onClick={reserve}>
             Reserve
           </button>
-          {reserved && <p className="reserved">✓ {reserved}</p>}
+          {reserved && (
+            <p className="reserved">
+              <CircleCheck size={17} aria-hidden="true" /> {reserved}
+            </p>
+          )}
           {instants && (
             <div className="moments">
               <span className="label">stayToInstants · {property.timeZone}</span>

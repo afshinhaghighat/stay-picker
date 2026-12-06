@@ -23,11 +23,8 @@ npm run build && npm run smoke
 - Keep the engine (`src/core`) free of React and of `Date` arithmetic; use `Temporal.PlainDate`.
 - New rules need a reason code, a place in `REASON_PRIORITY`, a default message, tests and a row in
   [`docs/rules.md`](./docs/rules.md).
-- User-visible changes go under **Unreleased** in [`CHANGELOG.md`](./CHANGELOG.md).
+- Add a changeset with `npx changeset`: `patch` for fixes, docs and demo changes, `minor` for new features. Write one line for the changelog.
 
 ## Releasing (maintainers)
 
-1. Move the **Unreleased** notes under a new version heading in `CHANGELOG.md`.
-2. `npm version <patch|minor|major>` (updates `package.json` and creates the tag).
-3. `git push --follow-tags`. The `Release to npm` workflow tests, builds, smoke-tests and publishes
-   with provenance, then creates the GitHub release. It needs an `NPM_TOKEN` repository secret.
+Merging to `main` keeps a **Version packages** pull request up to date; merging that pull request tags the version and publishes the GitHub Release. See [RELEASING.md](./RELEASING.md).

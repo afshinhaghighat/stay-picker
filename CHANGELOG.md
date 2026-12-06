@@ -1,16 +1,8 @@
 # Changelog
 
-All notable changes to this project are documented here. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
-[Semantic Versioning](https://semver.org/).
+All notable changes to this project are recorded here, one entry per release. Versions follow [Semantic Versioning](https://semver.org): fixes are patch releases and new features are minor releases. While the version is 0.x, breaking changes bump the minor version and are marked **Breaking:**. How releases are made is described in [RELEASING.md](RELEASING.md).
 
-## [Unreleased]
-
-### Changed
-
-- Demo: refreshed color palette (lagoon teal and sun yellow) and typography (Poppins headings).
-
-## [0.1.0] - 2026-12-04
+## [0.1.0](https://github.com/afshinhaghighat/stay-picker/releases/tag/v0.1.0) - 2026-12-04
 
 ### Added
 
@@ -27,6 +19,3 @@ All notable changes to this project are documented here. The format follows
 - `useStayPicker` headless hook for custom markup.
 - Themeable stylesheet (`stay-picker/styles.css`) with CSS custom properties and dark mode.
 - Storybook stories, live demo, runnable examples and an install smoke test.
-
-[Unreleased]: https://github.com/afshinhaghighat/stay-picker/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/afshinhaghighat/stay-picker/releases/tag/v0.1.0

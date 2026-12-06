@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Moon, Sun, TreePalm } from 'lucide-react';
+import { ArrowRight, Moon, Sun, House } from 'lucide-react';
 import { REASON_PRIORITY, checkStay, type ReasonCode } from 'stay-picker';
 import { BookingDemo } from './BookingDemo';
 import { REASON_INFO } from './data';
@@ -73,7 +73,7 @@ export function App() {
         <div className="wrap topbar-in">
           <a href="#top" className="brand">
             <span className="brand-mark" aria-hidden="true">
-              <TreePalm size={18} strokeWidth={2.2} />
+              <House size={18} strokeWidth={2.2} />
             </span>
             Stay Picker
           </a>

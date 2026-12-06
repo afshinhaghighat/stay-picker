@@ -227,7 +227,7 @@ export function StayPicker(props: StayPickerProps) {
           disabled={Temporal.PlainYearMonth.compare(start, minMonth) <= 0}
           onClick={() => setStart(start.subtract({ months: 1 }))}
         >
-          ‹
+          <NavChevron d="m15 18-6-6 6-6" />
         </button>
         <button
           type="button"
@@ -235,7 +235,7 @@ export function StayPicker(props: StayPickerProps) {
           aria-label={labels.nextMonth}
           onClick={() => setStart(start.add({ months: 1 }))}
         >
-          ›
+          <NavChevron d="m9 18 6-6-6-6" />
         </button>
       </div>
 
@@ -355,5 +355,25 @@ export function StayPicker(props: StayPickerProps) {
         </div>
       </div>
     </div>
+  );
+}
+
+/** Lucide chevron (https://lucide.dev, ISC), inlined so the package stays dependency-free. */
+function NavChevron({ d }: { d: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d={d} />
+    </svg>
   );
 }

@@ -234,6 +234,8 @@ button {
   background: var(--card);
   color: var(--ink);
   cursor: pointer;
+  display: grid;
+  place-items: center;
 }
 
 /* ---------- hero ---------- */
@@ -753,6 +755,9 @@ button {
   cursor: not-allowed;
 }
 .reserved {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin: 12px 0 0;
   padding: 10px 12px;
   border-radius: 10px;
@@ -931,6 +936,9 @@ button {
   margin: 0 auto;
 }
 .play {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   margin-top: 12px;
   padding: 9px 16px;
   border: 1px solid var(--ink);
@@ -1322,6 +1330,9 @@ kbd {
   margin-top: 20px;
 }
 .doc-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 6px 12px;
   border: 1px solid var(--line);
   border-radius: 999px;

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ArrowRight, Moon, Sun, TreePalm } from 'lucide-react';
 import { REASON_PRIORITY, checkStay, type ReasonCode } from 'stay-picker';
 import { BookingDemo } from './BookingDemo';
 import { REASON_INFO } from './data';
@@ -72,7 +73,7 @@ export function App() {
         <div className="wrap topbar-in">
           <a href="#top" className="brand">
             <span className="brand-mark" aria-hidden="true">
-              ⌂
+              <TreePalm size={18} strokeWidth={2.2} />
             </span>
             Stay Picker
           </a>
@@ -93,7 +94,7 @@ export function App() {
               aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
               onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
             >
-              {theme === 'dark' ? '☀' : '☾'}
+              {theme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
             </button>
           </div>
         </div>
@@ -344,10 +345,12 @@ monthGrid('2026-07').flat().map((d) => {
                     ['Acceptance & limitations', 'docs/acceptance.md'],
                   ].map(([label, path]) => (
                     <a key={path} href={`https://github.com/afshinhaghighat/stay-picker/blob/main/${path}`}>
-                      {label} →
+                      {label} <ArrowRight size={15} aria-hidden="true" />
                     </a>
                   ))}
-                  <a href="./storybook/">Storybook →</a>
+                  <a href="./storybook/">
+                    Storybook <ArrowRight size={15} aria-hidden="true" />
+                  </a>
                 </div>
               </div>
             </div>

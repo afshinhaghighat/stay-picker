@@ -200,6 +200,10 @@ provided by `temporal-polyfill`; you don't need native Temporal support.
 
 Issues and pull requests are welcome. See [CONTRIBUTING.md](./CONTRIBUTING.md).
 
+## Credits
+
+The demo site uses [Lucide](https://lucide.dev) icons (ISC license).
+
 ## License
 
 [MIT](./LICENSE) © [Afshin Haghighatnia](https://afshin.dev)

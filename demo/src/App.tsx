@@ -364,7 +364,9 @@ monthGrid('2026-07').flat().map((d) => {
             <strong>Stay Picker</strong> · MIT licensed · made by{' '}
             <a href="https://afshin.dev">Afshin Haghighatnia</a>
           </span>
-          <span className="muted">Illustrations and demo properties are fictional.</span>
+          <span className="muted">
+            Icons by <a href="https://lucide.dev">Lucide</a>. Illustrations and demo properties are fictional.
+          </span>
         </div>
       </footer>
     </div>

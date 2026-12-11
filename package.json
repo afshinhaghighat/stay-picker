@@ -1,6 +1,6 @@
 {
   "name": "stay-picker",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Accessible React booking calendar that explains why a date or stay is unavailable. Timezone-safe stay rules engine built on Temporal.",
   "keywords": [
     "react",
